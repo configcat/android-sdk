@@ -6,11 +6,12 @@ android {
     buildFeatures {
         viewBinding true
     }
-    compileSdkVersion 32
+    namespace 'com.configcat.configcatsample'
+    compileSdk 34
     defaultConfig {
         applicationId "com.configcat.configcatsample"
         minSdkVersion 21
-        targetSdkVersion 32
+        targetSdkVersion 34
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
@@ -29,14 +30,17 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.7.21'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22'
     implementation 'androidx.appcompat:appcompat:1.5.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'com.configcat:configcat-android-client:11.0.0'
+    implementation 'com.configcat:configcat-android-client:12.0.0'
     implementation 'com.noveogroup.android:android-logger:1.3.1'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.4'

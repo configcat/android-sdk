@@ -1,5 +1,6 @@
 import com.vanniktech.maven.publish.AndroidSingleVariantLibrary
-import com.vanniktech.maven.publish.SonatypeHost
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
 
 buildscript {
     repositories {
@@ -20,14 +21,14 @@ plugins {
 apply plugin: "com.android.library"
 
 android {
-    namespace "com.configcat"
+    namespace = "com.configcat"
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
     defaultConfig {
-        compileSdk 34
-        minSdk 21
+        compileSdk = 34
+        minSdk = 21
         consumerProguardFiles("configcat-proguard-rules.pro")
     }
 }
@@ -74,6 +75,7 @@ dependencies {
     testImplementation(libs.mockwebserver)
     testImplementation(libs.mockito.core)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 sonarqube {
@@ -97,7 +99,7 @@ tasks.register("jacocoTestReport", JacocoReport) {
         html.required.set(false)
         csv.required.set(false)
         xml.required.set(true)
-        xml.destination layout.buildDirectory.file("reports/jacoco/report.xml").get().asFile
+        xml.outputLocation.set(layout.buildDirectory.file("reports/jacoco/report.xml"))
     }
 
     def classes = fileTree(dir: layout.buildDirectory.dir("intermediates/javac/debug/classes").get(), excludes: excludes)
@@ -111,7 +113,7 @@ tasks.register("jacocoTestReport", JacocoReport) {
 check.dependsOn jacocoTestReport
 
 mavenPublishing {
-    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
+    publishToMavenCentral()
 
     def signingInMemoryKey = findProperty("signingInMemoryKey")
     def signingInMemoryKeyPassword = findProperty("signingInMemoryKeyPassword")
@@ -119,7 +121,7 @@ mavenPublishing {
         signAllPublications()
     }
 
-    configure(new AndroidSingleVariantLibrary("release", true, true))
+    configure(new AndroidSingleVariantLibrary(new JavadocJar.Javadoc(), new SourcesJar.Sources(), "release"))
 
     coordinates(project.group as String, project.name as String, project.version as String)
 
